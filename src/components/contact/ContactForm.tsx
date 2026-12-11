@@ -58,7 +58,16 @@ export function ContactForm() {
       const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...fields, _subject: `Portfolio — ${fields.subject}` }),
+        // Les noms des champs servent d'intitulés dans l'email reçu, dans cet ordre.
+        body: JSON.stringify({
+          Nom: fields.name.trim(),
+          email: fields.email.trim(), // champ reconnu par Formspree : « Répondre » écrit à l'expéditeur
+          Objet: fields.subject.trim(),
+          Message: fields.message.trim(),
+          Page: "Formulaire de contact du portfolio",
+          _subject: `Portfolio · ${fields.subject.trim()} — ${fields.name.trim()}`,
+          _replyto: fields.email.trim(),
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
