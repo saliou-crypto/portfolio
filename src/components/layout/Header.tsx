@@ -35,6 +35,7 @@ export function Header() {
   }, [open]);
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-sky/20 bg-navy/90 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-5 px-5 py-3 sm:px-10">
         <Link href="/" className="flex items-center gap-3" aria-label="Accueil — Cheikh Saliou DIENG">
@@ -79,11 +80,15 @@ export function Header() {
         </div>
       </div>
 
+    </header>
+
+      {/* Menu mobile : placé hors de l'en-tête, car l'effet de flou (backdrop-blur)
+          de l'en-tête limiterait un élément « fixed » à sa propre hauteur. */}
       {open && (
         <nav
           id="menu-mobile"
           aria-label="Navigation mobile"
-          className="bg-blueprint fixed inset-x-0 top-[65px] bottom-0 overflow-y-auto px-5 pb-10 pt-4 lg:hidden"
+          className="bg-blueprint fixed inset-0 z-40 overflow-y-auto px-5 pb-10 pt-[88px] text-white lg:hidden"
         >
           <ul className="flex flex-col">
             {navigation.map((item) => (
@@ -110,6 +115,6 @@ export function Header() {
           </a>
         </nav>
       )}
-    </header>
+    </>
   );
 }
