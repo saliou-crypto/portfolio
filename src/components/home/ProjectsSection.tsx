@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
 import { Badge, TechBadge } from "@/components/common/Badge";
 import { ButtonLink } from "@/components/common/ButtonLink";
 import { Container } from "@/components/common/Container";
@@ -55,9 +55,19 @@ function MainProject({ project, reverse }: { project: Project; reverse?: boolean
             <TechBadge key={t}>{t}</TechBadge>
           ))}
         </div>
-        <ButtonLink href={`/projets/${project.slug}`} variant="navy" className="self-start">
-          Lire l&apos;étude de cas <ArrowRight aria-hidden="true" className="size-[18px]" />
-        </ButtonLink>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ButtonLink href={`/projets/${project.slug}`} variant="navy">
+            Lire l&apos;étude de cas <ArrowRight aria-hidden="true" className="size-[18px]" />
+          </ButtonLink>
+          {project.videos && project.videos.length > 0 && (
+            <Link
+              href={`/projets/${project.slug}#demo`}
+              className="inline-flex min-h-11 items-center gap-2 font-bold text-brand hover:text-heading dark:text-sky dark:hover:text-white"
+            >
+              <PlayCircle aria-hidden="true" className="size-5" /> Voir la démo vidéo
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   );

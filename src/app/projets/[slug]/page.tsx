@@ -8,6 +8,7 @@ import { Container } from "@/components/common/Container";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
 import { Gallery } from "@/components/projects/Gallery";
+import { VideoDemo } from "@/components/projects/VideoDemo";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 import { categoryLabels, getProject, projects, statusLabels } from "@/data/projects";
 
@@ -118,6 +119,16 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
                     {project.problem}
                   </blockquote>
                 )}
+              </Block>
+            )}
+
+            {project.videos && project.videos.length > 0 && (
+              <Block id="demo" title={project.videos.length > 1 ? "Démonstrations vidéo" : "Démonstration vidéo"}>
+                <div className="space-y-10">
+                  {project.videos.map((v) => (
+                    <VideoDemo key={v.src} video={v} />
+                  ))}
+                </div>
               </Block>
             )}
 

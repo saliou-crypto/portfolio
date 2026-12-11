@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
 import { Badge, ProjectStatusBadge, TechBadge } from "@/components/common/Badge";
 import type { Project } from "@/types/content";
 import { ProjectCover } from "./ProjectCover";
@@ -12,6 +12,11 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="flex flex-wrap gap-2">
           <ProjectStatusBadge status={project.status} />
           {project.year && <Badge>{project.year}</Badge>}
+          {project.videos && project.videos.length > 0 && (
+            <Badge className="gap-1">
+              <PlayCircle aria-hidden="true" className="size-3.5" /> Démo vidéo
+            </Badge>
+          )}
         </div>
         <p className="text-[13px] font-bold text-muted">{project.label}</p>
         <h2 className="-mt-1.5 text-[21px] font-bold leading-snug text-heading">

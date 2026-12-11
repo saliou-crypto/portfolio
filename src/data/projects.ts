@@ -102,6 +102,26 @@ export const projects: Project[] = [
         device: "mobile",
       },
     ],
+    videos: [
+      {
+        src: "/videos/rapidhelp-demo.mp4",
+        poster: "/videos/rapidhelp-demo.jpg",
+        title: "Avec RapidHelp : le parcours complet d'une alerte",
+        description:
+          "Du bouton SOS du citoyen jusqu'à la clôture de l'intervention : position GPS, alerte sur la carte, affectation de l'équipe, mission sur la tablette et suivi en temps réel.",
+        orientation: "landscape",
+        duration: "1 min 55",
+      },
+      {
+        src: "/videos/rapidhelp-avant.mp4",
+        poster: "/videos/rapidhelp-avant.jpg",
+        title: "Avant RapidHelp : comment une urgence est signalée aujourd'hui",
+        description:
+          "Le processus actuel en 10 étapes et ses difficultés : appel, description orale du lieu, transmission par radio, équipe qui cherche le lieu.",
+        orientation: "landscape",
+        duration: "1 min 30",
+      },
+    ],
     links: [],
   },
   {
@@ -232,6 +252,17 @@ export const projects: Project[] = [
         alt: "Fermeture de la journée : caisse attendue et comptage des billets",
         caption: "Fermer la journée en comptant la caisse",
         device: "mobile",
+      },
+    ],
+    videos: [
+      {
+        src: "/videos/al-mawa-presentation.mp4",
+        poster: "/videos/al-mawa-presentation.jpg",
+        title: "Présentation de l'application",
+        description:
+          "Le problème du suivi sur papier, puis la solution : vente en 3 touchers, remise d'argent confirmée par le patron, stock suivi automatiquement et commandes par WhatsApp.",
+        orientation: "portrait",
+        duration: "1 min 19",
       },
     ],
     links: [],

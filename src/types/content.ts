@@ -83,6 +83,17 @@ export type ProjectImage = {
   device?: "desktop" | "tablet" | "mobile" | "diagram";
 };
 
+export type ProjectVideo = {
+  src: string;
+  poster: string;
+  title: string;
+  description?: string;
+  /** Vidéo verticale (téléphone) ou horizontale. */
+  orientation: "landscape" | "portrait";
+  /** Durée affichée, ex. « 1 min 55 ». */
+  duration?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -113,6 +124,8 @@ export type Project = {
   contributions?: string[];
   challenges?: string[];
   images: ProjectImage[];
+  /** Vidéos de démonstration (sans son). */
+  videos?: ProjectVideo[];
   links: SocialLink[];
 };
 
