@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Mode sombre piloté par l'attribut data-theme sur <html> */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------
+   Couleurs du thème (clair par défaut, sombre en option)
+   Les couleurs de marque (navy, brand…) ne changent pas.
+   ------------------------------------------------------------ */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f7fa;
+  --pale: #eaf1fa;
+  --card: #ffffff;
+  --ink: #0f1e33;
+  --heading: #142b4a;
+  --body: #3b4a5e;
+  --muted: #536175;
+  --line: #e2e8f0;
+  --line-blue: #bfd3f5;
+  --dots: #bfd3f5;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1a2e;
+  --surface: #0f2139;
+  --pale: #102540;
+  --card: #132a47;
+  --ink: #e6edf7;
+  --heading: #ffffff;
+  --body: #c2cedf;
+  --muted: #9fb0c8;
+  --line: #22385a;
+  --line-blue: #2c4d7d;
+  --dots: #2c4d7d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs de marque (cahier des charges) */
+  --color-navy: #142b4a;
+  --color-navy-deep: #0e2038;
+  --color-navy-soft: #1b3760;
+  --color-brand: #2563eb;
+  --color-sky: #60a5fa;
+  --color-sky-soft: #93b8f2;
+  --color-mist: #c9d6ea;
+
+  /* Couleurs qui suivent le thème */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-pale: var(--pale);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-blue: var(--line-blue);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: #2563eb;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* Fonds « plan d'architecte » réutilisables */
+.bg-blueprint {
+  background-color: #142b4a;
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-dots {
+  background-image: radial-gradient(var(--dots) 1.3px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+
+/* Apparition au défilement : uniquement CSS, sans JavaScript.
+   Si le navigateur ne gère pas les animations liées au défilement,
+   le contenu reste simplement visible. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Halo lumineux qui dérive lentement */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-40px, 30px); }
+}
+.animate-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+/* Reflet qui balaie une image au survol */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.group:hover .shine::after,
+.shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Curseur clignotant du nom animé */
+@keyframes caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
