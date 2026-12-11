@@ -36,7 +36,7 @@ export function Hero() {
             </p>
           )}
           <p className="mb-3 text-base font-semibold text-sky sm:text-lg">{profile.greeting}</p>
-          <h1 className="text-[40px] font-extrabold leading-[1.03] tracking-tight sm:text-[64px]">
+          <h1 aria-label={profile.fullName} className="text-[40px] font-extrabold leading-[1.03] tracking-tight sm:text-[64px]">
             <TypewriterName text={profile.fullName} />
           </h1>
           <p className="mt-5 text-lg font-bold sm:text-[21px]">{profile.title}</p>

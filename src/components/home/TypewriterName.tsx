@@ -10,7 +10,7 @@ const EMPTY_MS = 450; // pause une fois le nom effacé
 
 /**
  * Nom animé façon machine à écrire : il s'écrit, reste affiché, s'efface, puis recommence.
- * - Le nom complet reste lisible par les moteurs de recherche et les lecteurs d'écran.
+ * - Le nom complet reste lisible par les moteurs de recherche (rendu côté serveur) et les lecteurs d'écran (aria-label du titre).
  * - La place du nom est réservée : la mise en page ne bouge pas pendant l'animation.
  * - Si l'utilisateur a choisi de réduire les animations, le nom est affiché fixe.
  */
@@ -46,15 +46,16 @@ export function TypewriterName({ text }: { text: string }) {
   const shown = reduce ? text : text.slice(0, count);
 
   return (
-    <span className="relative inline-grid">
-      <span className="sr-only">{text}</span>
-      {/* Réserve la place du nom complet */}
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
-        {text}
-      </span>
-      <span aria-hidden="true" className="col-start-1 row-start-1">
+    // Le nom n'apparaît qu'une fois dans le texte de la page (bon pour le SEO) :
+    // la place du nom complet est réservée par un pseudo-élément invisible.
+    <span
+      data-text={text}
+      className="relative inline-grid before:invisible before:col-start-1 before:row-start-1 before:content-[attr(data-text)]"
+    >
+      <span className="col-start-1 row-start-1">
         {shown}
         <span
+          aria-hidden="true"
           className="ml-1 inline-block h-[0.85em] w-[0.08em] translate-y-[0.06em] rounded-sm bg-sky align-baseline motion-safe:animate-[caret_1s_steps(1)_infinite]"
         />
       </span>
